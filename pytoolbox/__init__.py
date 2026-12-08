@@ -2,7 +2,7 @@
 Toolbox for Python scripts.
 """
 
-__version__ = '15.1.0'
+__version__ = '15.1.1'
 
 import logging as _logging
 
