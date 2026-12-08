@@ -3,6 +3,18 @@
 Roadmap ? Not so, but you can check this: https://github.com/davidfischer-ch/pytoolbox/issues
 
 
+## v15.1.1 (2026-12-08)
+
+Diff: https://github.com/davidfischer-ch/pytoolbox/compare/15.1.0...15.1.1
+
+### Fix and enhancements
+
+Package:
+
+* Declare the licence as the SPDX expression `EUPL-1.1` and ship `LICENSE.rst` in the distribution
+* Require `setuptools` `77` to build (from `61`)
+
+
 ## v15.1.0 (2026-11-27)
 
 Diff: https://github.com/davidfischer-ch/pytoolbox/compare/15.0.1...15.1.0
