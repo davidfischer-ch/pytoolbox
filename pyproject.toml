@@ -2,7 +2,7 @@
 # https://iscinumpy.dev/post/bound-version-constraints/
 
 [build-system]
-requires = ['setuptools>=61', 'wheel']
+requires = ['setuptools>=77', 'wheel']
 build-backend = 'setuptools.build_meta'
 
 [project]
@@ -29,14 +29,14 @@ keywords = [
     'smpte 2022-1',
     'subprocess'
 ]
-license = {text = 'EUPL 1.1'}
+license = 'EUPL-1.1'
+license-files = ['LICENSE.rst']
 readme = {file = 'README.rst', content-type = 'text/x-rst'}
 classifiers = [
     'Development Status :: 5 - Production/Stable',
     'Framework :: Django',
     'Framework :: Flask',
     'Intended Audience :: Developers',
-    'License :: OSI Approved :: European Union Public Licence 1.1 (EUPL 1.1)',
     'Natural Language :: English',
     'Operating System :: POSIX :: Linux',
     'Programming Language :: Python',
