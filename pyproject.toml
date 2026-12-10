@@ -109,9 +109,8 @@ test = [
     'coverage>=7.4.4',
     'pylint>=3.1.0',
     'pyrefly>=1.2.0',
-    'pytest>=8.1.1,<9.0.3',
+    'pytest>=9.1.1',
     'pytest-cov>=4.1.0',
-    'pytest-pylint>=0.21.0',
     'pytest-ruff>=0.3.1',
     'ruff>=0.3.3',
     # Stubs
@@ -151,7 +150,6 @@ addopts = """
     --ignore=pytoolbox/django_filter
     --ignore=pytoolbox/django_formtools
     --ignore=pytoolbox/rest_framework
-    --pylint
     --ruff
     --ruff-format
 """
@@ -203,7 +201,7 @@ missing-override-decorator = 'error'
 [tool.pylint.main]
 jobs = 0
 py-version = '3.12'
-ignored-modules = ['gi', 'gi.repository']
+ignored-modules = ['crispy_forms', 'gi', 'gi.repository', 'psycopg2']
 load-plugins = [
     'pylint.extensions.bad_builtin',
     'pylint.extensions.broad_try_clause',

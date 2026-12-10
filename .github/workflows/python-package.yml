@@ -16,14 +16,16 @@ jobs:
         python-version: ["3.12", "3.13", "3.14"]
         extras: ["all,test"]
         pytest-args: [""]
+        pylint-args: [""]
         # The vision extra's dependencies have no 3.14 wheels yet: that job installs every other
-        # extra, and leaves the modules needing vision out of the run.
+        # extra, and leaves the modules needing vision out of the tests and the lint.
         exclude:
           - python-version: "3.14"
         include:
           - python-version: "3.14"
             extras: "all_but_vision,test"
             pytest-args: "--ignore=pytoolbox/ai"
+            pylint-args: "--ignore-paths=pytoolbox/ai"
     steps:
     - uses: actions/checkout@v4
     - name: Set up Python ${{ matrix.python-version }}
@@ -47,6 +49,9 @@ jobs:
     - name: Type check with pyrefly
       run: |
         pyrefly check
+    - name: Lint with pylint
+      run: |
+        pylint pytoolbox tests ${{ matrix.pylint-args }}
     - name: Test with pytest
       run: |
         python -m pytest -vvvv ${{ matrix.pytest-args }}
