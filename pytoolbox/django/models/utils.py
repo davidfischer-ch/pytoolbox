@@ -58,7 +58,8 @@ def try_get_field(instance: models.Model, field_name: str) -> object:
     """Return a field value or ``None`` if the related object does not exist."""
     try:
         return getattr(instance, field_name)
-    except Exception as exc:
+    # Each relation raises its own RelatedObjectDoesNotExist class, matched by name below.
+    except Exception as exc:  # pylint: disable=broad-exception-caught
         if type(exc).__name__ != 'RelatedObjectDoesNotExist':
             raise
         return None

@@ -17,6 +17,8 @@ from . import register, string_if_invalid
 @register.filter(is_safe=True)
 def duration(value: timedelta | None, autoescape: bool = True) -> str:
     """Return a human-readable duration string for the given timedelta value."""
+    # `autoescape` completes the signature Django calls a filter with.
+    # pylint: disable=unused-argument
     if value is None or value == string_if_invalid:
         return string_if_invalid
     t = timedelta_to_time(value)

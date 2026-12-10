@@ -47,10 +47,9 @@ def with_urls(base_url: str, *interface_actions: str, **kwargs: Any) -> Callable
                             return reverse(base_url + action)
 
                         return staticmethod(_get_url)
-                    else:
 
-                        def _get_url(self) -> str:
-                            return reverse(base_url + action, args=[str(self.pk)])
+                    def _get_url(self) -> str:
+                        return reverse(base_url + action, args=[str(self.pk)])
 
                     return _get_url
 
