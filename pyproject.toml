@@ -29,7 +29,7 @@ keywords = [
     'smpte 2022-1',
     'subprocess'
 ]
-license = 'EUPL-1.1'
+license = 'EUPL-1.2'
 license-files = ['LICENSE.rst']
 readme = {file = 'README.rst', content-type = 'text/x-rst'}
 classifiers = [

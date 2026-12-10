@@ -87,9 +87,9 @@ def checksum(
     >>> checksum('et ça fonctionne !\n', algorithm='md5')
     '3ca34e7965fd59beaa13b6e7094f43e7'
     >>> checksum(directory / '..' / 'LICENSE.rst')
-    '793b47e008d4261d4fdc5ed24d56eb8d879b9a2e72d37c24a6944558b87909f8'
+    '57fb42fbcd0b037ce528ed8f72f1ec095d67bc6825ecf1448ff39be1fe68a4b4'
     >>> checksum(directory / '..' / 'LICENSE.rst', chunk_size=997)
-    '793b47e008d4261d4fdc5ed24d56eb8d879b9a2e72d37c24a6944558b87909f8'
+    '57fb42fbcd0b037ce528ed8f72f1ec095d67bc6825ecf1448ff39be1fe68a4b4'
     """
     hasher = new(algorithm)
     for data in filesystem.get_bytes(path_or_data, encoding=encoding, chunk_size=chunk_size):
@@ -153,9 +153,9 @@ def githash(
     >>> githash('et ça fonctionne !\n')
     '91de5baf6aaa1af4f662aac4383b27937b0e663d'
     >>> githash(directory / '..' / 'LICENSE.rst')
-    'b699ab5e129290e7bce9cbbc70443bf1cdede4ea'
+    '6d8cea430e21d06532225018850da91a3f44abf5'
     >>> githash(directory / '..' / 'LICENSE.rst', chunk_size=256)
-    'b699ab5e129290e7bce9cbbc70443bf1cdede4ea'
+    '6d8cea430e21d06532225018850da91a3f44abf5'
     """
     hasher = hashlib.sha1()
     if isinstance(path_or_data, Path):
