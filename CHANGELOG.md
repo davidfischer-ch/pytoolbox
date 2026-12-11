@@ -33,15 +33,19 @@ Module `collections`:
 
 Module `collections`:
 
-* Add a keyword-only `deep` mode to `merge_dicts`, merging the nested mappings at every depth into copies
-    * Keep a mapping shared by several keys, or holding itself, shared in the result, each merged once
+* Add a keyword-only `deep` mode to `merge_dicts`, merging the nested mappings at every depth into
+  copies
+    * Keep a mapping shared by several keys, or holding itself, shared in the result, each merged
+      once
 
 ### Fix and enhancements
 
 Module `collections`:
 
-* Suppress only `IndexError` in `pygal_deque.append` and `pygal_deque.list`, which hid every exception
-* Type `swap_dict_of_values`, `to_dict_of_values` and `window` with their element types, and `flatten_dict` with `dict[str, Any]`
+* Suppress only `IndexError` in `pygal_deque.append` and `pygal_deque.list`, which hid every
+  exception
+* Type `swap_dict_of_values`, `to_dict_of_values` and `window` with their element types, and
+  `flatten_dict` with `dict[str, Any]`
 
 
 ## v15.0.1 (2026-11-20)
@@ -52,13 +56,16 @@ Diff: https://github.com/davidfischer-ch/pytoolbox/compare/15.0.0...15.0.1
 
 Package:
 
-* Require Django `6.1` in the `django` extra, the first defining `DeferredAttribute.fetch_many`, which `django.models.mixins` reads at import
+* Require Django `6.1` in the `django` extra, the first defining `DeferredAttribute.fetch_many`,
+  which `django.models.mixins` reads at import
 
 ### Fix and enhancements
 
 Module `django.models.mixins`:
 
-* Validate in a save limited to some fields every uniqueness and constraint check naming a field it writes, its other fields read as they stand, which the database refused with an `IntegrityError` instead
+* Validate in a save limited to some fields every uniqueness and constraint check naming a field it
+  writes, its other fields read as they stand, which the database refused with an `IntegrityError`
+  instead
 * Let an instance built by `__new__` alone take field values, which raised `AttributeError`
 
 Docs:
@@ -74,32 +81,48 @@ Diff: https://github.com/davidfischer-ch/pytoolbox/compare/14.13.1...15.0.0
 
 Package:
 
-* Rename the module constants `*_REGEX` to `*_PATTERN`, and the class attributes `*_regex` to `*_pattern`, with no alias: see Migrations
+* Rename the module constants `*_REGEX` to `*_PATTERN`, and the class attributes `*_regex` to
+  `*_pattern`, with no alias: see Migrations
 
 Module `django.models.mixins`:
 
 * Merge the model mixins into `BatteriesIncludedModelMixin`, one `save()` set up by class attributes
-    * Replace `AutoForceInsertMixin`, `AutoRemovePKFromUpdateFieldsMixin`, `AutoUpdateFieldsMixin`, `CallFieldsPreSaveMixin`, `PublicMetaMixin`, `RelatedModelMixin`, `ReloadMixin` and `ValidateOnSaveMixin` by `BatteriesIncludedModelMixin`
-    * Replace `StateTransitionEventsMixin`, `StateTransitionPreconditionMixin` and `UpdatePreconditionsMixin` by `BatteriesIncludedModelMixin`, a state machine on a model declaring `states`
-    * Set `track_update_fields = False` to save every field, in place of leaving `AutoUpdateFieldsMixin` out
-    * Set `always_update_fields` to the fields each save limited by `update_fields` writes, in place of `AlwaysUpdateFieldsMixin`
-    * Set `default_force_update = False` to keep the update of a row read from the database unforced: `True` by default
+    * Replace `AutoForceInsertMixin`, `AutoRemovePKFromUpdateFieldsMixin`, `AutoUpdateFieldsMixin`,
+      `CallFieldsPreSaveMixin`, `PublicMetaMixin`, `RelatedModelMixin`, `ReloadMixin` and
+      `ValidateOnSaveMixin` by `BatteriesIncludedModelMixin`
+    * Replace `StateTransitionEventsMixin`, `StateTransitionPreconditionMixin` and
+      `UpdatePreconditionsMixin` by `BatteriesIncludedModelMixin`, a state machine on a model
+      declaring `states`
+    * Set `track_update_fields = False` to save every field, in place of leaving
+      `AutoUpdateFieldsMixin` out
+    * Set `always_update_fields` to the fields each save limited by `update_fields` writes, in place
+      of `AlwaysUpdateFieldsMixin`
+    * Set `default_force_update = False` to keep the update of a row read from the database
+      unforced: `True` by default
     * Override `get_preconditions` to add preconditions, in place of `pop_preconditions`
-    * Put `BetterUniquenessErrorsMixin` between `BatteriesIncludedModelMixin` and `Model` in the bases
-* Return `Preconditions` from `get_preconditions`, a frozen dataclass of `pre_excludes` and `pre_filters`, in place of a tuple
+    * Put `BetterUniquenessErrorsMixin` between `BatteriesIncludedModelMixin` and `Model` in the
+      bases
+* Return `Preconditions` from `get_preconditions`, a frozen dataclass of `pre_excludes` and
+  `pre_filters`, in place of a tuple
     * Name the hook's parameters `pre_excludes` and `pre_filters`, as the save's
 * Make `fail` and `noop_skip` keyword-only in `can_transit_to` and `check_state_in`
 * Raise `TypeError` from `can_transit_to` on a model declaring no states
-* Validate before the fields' `pre_save`, which commits an upload: a save failing its validation stores no file
-* Validate only the fields a save limited to some fields writes, `Model.clean()` and the checks on those fields included
-* Guard a transition with a filter on the states leading into the state written, never an exclusion: a stored state `states` does not declare, or NULL, moves into no state
+* Validate before the fields' `pre_save`, which commits an upload: a save failing its validation
+  stores no file
+* Validate only the fields a save limited to some fields writes, `Model.clean()` and the checks on
+  those fields included
+* Guard a transition with a filter on the states leading into the state written, never an exclusion:
+  a stored state `states` does not declare, or NULL, moves into no state
 * Add `filter_queryset` and `has_lookups` to `Preconditions`
-* Raise `precondition_error_class` from any update failing its preconditions, which a save not forcing the update turned into an insert when no row matched
+* Raise `precondition_error_class` from any update failing its preconditions, which a save not
+  forcing the update turned into an insert when no row matched
 * Remove `FasterValidateOnSaveMixin` and `SaveInstanceFilesMixin`
 * Remove `apply_preconditions` and `on_post_state_transition`
 * Guard with the state's transitions only an update writing `state`, not every save
-* Send `post_state_transition` only for a save writing a `state` other than `previous_state`, its `update_fields` a `frozenset`
-* Set `previous_state` to `Missing` while a deferred `state` is unread, and to the `state` read when it loads
+* Send `post_state_transition` only for a save writing a `state` other than `previous_state`, its
+  `update_fields` a `frozenset`
+* Set `previous_state` to `Missing` while a deferred `state` is unread, and to the `state` read when
+  it loads
 
 Module `django.views.base`:
 
@@ -107,13 +130,17 @@ Module `django.views.base`:
 
 Module `filesystem`:
 
-* Remove on a failed `copy_recursive` only the files it wrote and the directories it made, never the whole destination
-* Refuse in `copy_recursive` a symbolic link to a directory in the destination (`ELOOP`), unless `follow_symlinks` is set
-* Create the `TempStorage` paths exclusively, private to their owner: an existing path raises `FileExistsError`
+* Remove on a failed `copy_recursive` only the files it wrote and the directories it made, never the
+  whole destination
+* Refuse in `copy_recursive` a symbolic link to a directory in the destination (`ELOOP`), unless
+  `follow_symlinks` is set
+* Create the `TempStorage` paths exclusively, private to their owner: an existing path raises
+  `FileExistsError`
 
 Module `multimedia.ffmpeg.ffprobe`:
 
-* Make `FFprobe.stream_classes` a read-only mapping, which every instance shared: assign a new mapping to a subclass or an instance instead of changing an entry
+* Make `FFprobe.stream_classes` a read-only mapping, which every instance shared: assign a new
+  mapping to a subclass or an instance instead of changing an entry
 
 Module `network.smpte2022.receiver`:
 
@@ -125,18 +152,22 @@ Module `ssh`:
 
 Module `subprocess`:
 
-* Type `CallResult.returncode` as `int | None`, `None` for a process `cmd(communicate=False)` left running
+* Type `CallResult.returncode` as `int | None`, `None` for a process `cmd(communicate=False)` left
+  running
 
 Module `validation`:
 
-* Match the whole value in `valid_email` and `valid_filename`, refusing a valid prefix followed by more
+* Match the whole value in `valid_email` and `valid_filename`, refusing a valid prefix followed by
+  more
 
 ### Migrations
 
 Module `django.models.mixins`:
 
-* Replace in each historical migration the removed mixins of a `bases=` tuple by `pytoolbox.django.models.mixins.BatteriesIncludedModelMixin`, once per tuple
-    * Only the model state changes, not the schema: Django detects no change to `bases`, and no new migration follows
+* Replace in each historical migration the removed mixins of a `bases=` tuple by
+  `pytoolbox.django.models.mixins.BatteriesIncludedModelMixin`, once per tuple
+    * Only the model state changes, not the schema: Django detects no change to `bases`, and no new
+      migration follows
 
 Renamed constants, the old name removed:
 
@@ -167,13 +198,17 @@ Renamed class attributes, the old name removed; a subclass overriding one rename
 
 Module `comparison`:
 
-* Add `is_equal`, an equality that is an identity or an `==` returning `True`, counting an element-by-element comparison as a difference instead of raising
+* Add `is_equal`, an equality that is an identity or an `==` returning `True`, counting an
+  element-by-element comparison as a difference instead of raising
 
 Module `django.models.mixins`:
 
-* Add `get_validation_kwargs` to `BatteriesIncludedModelMixin`, the keyword arguments of the validation on save, to override for a validation depending on the model or the save
+* Add `get_validation_kwargs` to `BatteriesIncludedModelMixin`, the keyword arguments of the
+  validation on save, to override for a validation depending on the model or the save
 * Add `get_update_fields`, the fields a save writes, to override for fields written together
-* Add `on_state_transition`, called before the validation of a save writing a new `state`, an insert with a state included (`previous_state` None): the fields it assigns are validated and written by that save, a save limited by `update_fields` included
+* Add `on_state_transition`, called before the validation of a save writing a new `state`, an insert
+  with a state included (`previous_state` None): the fields it assigns are validated and written by
+  that save, a save limited by `update_fields` included
 
 Module `enum`:
 
@@ -181,18 +216,21 @@ Module `enum`:
 
 Module `filesystem`:
 
-* Add `open_safely`, a file written beside its target and moved over it on success, keeping its permissions
+* Add `open_safely`, a file written beside its target and moved over it on success, keeping its
+  permissions
 
 ### Fix and enhancements
 
 Package:
 
-* Build the docs from the package with its `all_but_vision` and `doc` extras, the vision libraries mocked, in place of 127 pinned requirements
+* Build the docs from the package with its `all_but_vision` and `doc` extras, the vision libraries
+  mocked, in place of 127 pinned requirements
 * Require `sphinx` `9.1` and `sphinx-rtd-theme` `3.1` in the `doc` extra, below their next major
 
 Module `django.forms.mixins`:
 
-* Raise the `AttributeError` raised inside a model's `clean_form` or `init_form`, which the form swallowed
+* Raise the `AttributeError` raised inside a model's `clean_form` or `init_form`, which the form
+  swallowed
 * Set `created_by` on a new instance only, not on the edit of a row whose creator is empty
 
 Module `django.models.fields`:
@@ -201,33 +239,44 @@ Module `django.models.fields`:
 
 Module `django.models.mixins`:
 
-* Keep the fields assigned but left out of a save limited by `update_fields`, for the next save to write
+* Keep the fields assigned but left out of a save limited by `update_fields`, for the next save to
+  write
 * Leave a deferred `state` unread when loading a row, which cost one query per row
 * Send no `post_state_transition` for a save writing no field
-* Leave a field reloaded, or deferred then loaded, out of the next save, which wrote it back over a concurrent change
-* Send `post_state_transition` once when a receiver saves the instance again, `previous_state` updated first
+* Leave a field reloaded, or deferred then loaded, out of the next save, which wrote it back over a
+  concurrent change
+* Send `post_state_transition` once when a receiver saves the instance again, `previous_state`
+  updated first
 * Write the fields the model's `clean()` assigns, which a tracked save left out
-* Count as assigned only the fields whose value a validation changed, for any `full_clean` or `clean_fields`, inside a save or not, and for one that raises, which left every validated field written by the next save
-* Compare the values a validation cleaned without taking the truth value of `==`, which raised for a numpy array
+* Count as assigned only the fields whose value a validation changed, for any `full_clean` or
+  `clean_fields`, inside a save or not, and for one that raises, which left every validated field
+  written by the next save
+* Compare the values a validation cleaned without taking the truth value of `==`, which raised for a
+  numpy array
 * Track a copy's assignments apart from the original's, which shared one set
 * Track the assignments of an instance unpickled before its model built one, which saved nothing
 * Save a copy of a row given a new primary key with `track_update_fields` off, which raised
 * Write no row matching any of `pre_excludes`, which only refused a row matching all of them
 * Guard each table of a model split over several by the save's preconditions, which no table checked
-* Keep the preconditions and `check_state` of a save while a save nested in it runs, as a `pre_save` receiver's
+* Keep the preconditions and `check_state` of a save while a save nested in it runs, as a `pre_save`
+  receiver's
 * Add `asave()`, which forces the insert and the update as `save()` does and takes its keywords
-* Raise the precondition error for a row deleted after a guarded update failed, which was inserted again
-* Leave the outer transaction usable when `BetterUniquenessErrorsMixin` turns a duplicate into a validation error, its save run in a savepoint
+* Raise the precondition error for a row deleted after a guarded update failed, which was inserted
+  again
+* Leave the outer transaction usable when `BetterUniquenessErrorsMixin` turns a duplicate into a
+  validation error, its save run in a savepoint
 * Return `Self` from `reload`
 
 Module `django.signals.handlers`:
 
-* Delete the files of a deleted model when a file field is empty or stored without a local path, where the delete was rolled back
+* Delete the files of a deleted model when a file field is empty or stored without a local path,
+  where the delete was rolled back
 
 Module `django.templatetags`:
 
 * Return the plural from `verbose_name_plural`
-* Render `string_if_invalid` from the EXIF filters for a value outside their enum, instead of raising
+* Render `string_if_invalid` from the EXIF filters for a value outside their enum, instead of
+  raising
 
 Module `django.views.base`:
 
@@ -235,7 +284,8 @@ Module `django.views.base`:
 
 Module `django_formtools.views.mixins`:
 
-* Serialize a wizard step's form for its own request in `SerializeStepInstanceMixin`, never for every session
+* Serialize a wizard step's form for its own request in `SerializeStepInstanceMixin`, never for
+  every session
 
 Module `exceptions`:
 
@@ -243,14 +293,18 @@ Module `exceptions`:
 
 Module `filesystem`:
 
-* Copy a symbolic link to a file as a link in `copy_recursive`, never writing through a link in the destination
-* Check the size of the copied files alone in `copy_recursive`, and raise the original error of a copy failing before it starts
-* Change the owner of a link itself in a recursive `chown`, never its target, unless `follow_symlinks` is set
+* Copy a symbolic link to a file as a link in `copy_recursive`, never writing through a link in the
+  destination
+* Check the size of the copied files alone in `copy_recursive`, and raise the original error of a
+  copy failing before it starts
+* Change the owner of a link itself in a recursive `chown`, never its target, unless
+  `follow_symlinks` is set
 * Count a symbolic link by its own size in `get_size`, unless `follow_symlinks` is set
 
 Module `git`:
 
-* Refuse in `clone_or_pull` a directory that is not the root of a repository, and pass `url` and `directory` after `--`
+* Refuse in `clone_or_pull` a directory that is not the root of a repository, and pass `url` and
+  `directory` after `--`
 * Raise `GitReferenceError` from `get_ref` when git cannot run
 * Log the key of `scoped_ssh_key` by its SHA-256 digest, never by a slice of it
 
@@ -270,7 +324,8 @@ Module `multimedia.ffmpeg`:
 Module `network.http`:
 
 * Write a download beside its file, moved over it once complete and matching its hash
-* Check the hash of a file already there in `download_ext_multi`, and remove a partial file whatever stops the download
+* Check the hash of a file already there in `download_ext_multi`, and remove a partial file whatever
+  stops the download
 * Follow a redirect of `download` to http and https only, streaming the body to the file
 * Quote only the scheme of a refused URL in the error
 
@@ -286,7 +341,8 @@ Module `network.smpte2022`:
 Module `serialization`:
 
 * Keep the constructor defaults in `dict_to_object`, `*args` and `**kwargs` left out
-* Keep every attribute in `SmartJSONEncoderV2`, named like a dict method or not, and encode an object holding `__slots__`
+* Keep every attribute in `SmartJSONEncoderV2`, named like a dict method or not, and encode an
+  object holding `__slots__`
 
 Module `ssh`:
 
@@ -294,7 +350,8 @@ Module `ssh`:
 
 Module `states`:
 
-* Return an empty set from `get_transit_from` for a state no transition leads into, not raise `KeyError`
+* Return an empty set from `get_transit_from` for a state no transition leads into, not raise
+  `KeyError`
 * Declare the class attributes of `StateEnum` for the type checkers
 
 Module `subprocess`:
@@ -628,10 +685,10 @@ Diff: https://github.com/davidfischer-ch/pytoolbox/compare/14.11.4...14.11.5
 
 ### Fix and enhancements
 
-* Module `django.models.mixins`: Skip generated columns in `CallFieldsPreSaveMixin` so a model
-  with a `GeneratedField` saves instead of failing when `pre_save` reads the uncomputed value
-* Cap `pytest` below `9.0.3`: that release removed the `path` hookspec argument that
-  `pytest-pylint` 0.21.0 still declares, which broke test collection
+* Module `django.models.mixins`: Skip generated columns in `CallFieldsPreSaveMixin` so a model with
+  a `GeneratedField` saves instead of failing when `pre_save` reads the uncomputed value
+* Cap `pytest` below `9.0.3`: that release removed the `path` hookspec argument that `pytest-pylint`
+  0.21.0 still declares, which broke test collection
 
 
 ## v14.11.4 (2026-06-13)
@@ -642,8 +699,8 @@ Diff: https://github.com/davidfischer-ch/pytoolbox/compare/14.11.3...14.11.4
 
 * Module `django.core.validators`: Anchor `MD5ChecksumValidator` regex with `^...$` to prevent
   validation bypass via embedded checksums
-* Module `validation`: Fix `valid_secret` regex — `=-_` was an unintended character range; anchor
-  with `^...$` so trailing junk is rejected
+* Module `validation`: Fix `valid_secret` regex — `=-_` was an unintended character range;
+  anchor with `^...$` so trailing junk is rejected
 * Module `validation`: Default `valid_uri` timeout to 60 seconds to prevent indefinite hang on
   stalled connections
 * Module `network.http`: Restrict `download()` to `http`/`https` schemes; raise `ValueError` on
@@ -722,8 +779,8 @@ Diff: https://github.com/davidfischer-ch/pytoolbox/compare/14.10.1...14.10.2
 
 ### Minor compatibility breaks
 
-* Drop Django < 6 support — `django` optional dependency now requires `django>=6`; not bumped to
-  v14.11.0 because the `save()` signature changes are required by Django 6 itself
+* Drop Django < 6 support — `django` optional dependency now requires `django>=6`;
+  not bumped to v14.11.0 because the `save()` signature changes are required by Django 6 itself
 
 ### Fix and enhancements
 
@@ -1020,16 +1077,16 @@ Diff: https://github.com/davidfischer-ch/pytoolbox/compare/14.6.0...14.7.0
 
 * Drop Python 3.9 & 3.10 compatibility
 * Favor `pathlib.Path` over `str`:
-  * Returning `pathlib.Path` when its a path ...
-  * Not accepting
+    * Returning `pathlib.Path` when its a path ...
+    * Not accepting
 * Force named arguments when it makes sense (`mypy` should help you with this)
 * Drop `is_path` argument, instead check if its an instance of `pathlib.Path`:
-  * Function `filesystem.from_template`
-  * Function `filesystem.get_bytes`
+    * Function `filesystem.from_template`
+    * Function `filesystem.get_bytes`
 * Rename argument `format` to `fmt` to fix a linter issue:
-  * Function `datetime.datetime_now`
-  * Function `datetime.datetime_to_str`
-  * Function `datetime.str_to_datetime`
+    * Function `datetime.datetime_now`
+    * Function `datetime.datetime_to_str`
+    * Function `datetime.str_to_datetime`
 * Method `module.All.diff`: Drop argument `to_type`
 * Function `network.http.download_ext_multi`: Argument `resources` must now be an iterable of
   `Resource`
@@ -1061,12 +1118,12 @@ Diff: https://github.com/davidfischer-ch/pytoolbox/compare/14.6.0...14.7.0
 ### Fix and enhancements
 
 * Add explicit named arguments `recursive`, `top_down`, `on_error`, `follow_symlinks`:
-  * Function `filesystem.chown`
-  * Function `filesystem.find_recursive`
+    * Function `filesystem.chown`
+    * Function `filesystem.find_recursive`
 * Add explicit named arguments related to `requests.get`:
-  * Function `network.http.download_ext`
-  * Function `network.http.iter_download_core`
-  * Function `network.http.iter_download_to_file`
+    * Function `network.http.download_ext`
+    * Function `network.http.iter_download_core`
+    * Function `network.http.iter_download_to_file`
 * Module `multimedia.ffmpeg`: Enhance it and make it compatible with ffmpeg 6.1 (See commit
   d026afdbbe86becbccb3c75d2a1830052834cd0a)
 * Function `filesystem.copy_recursive`: Cover it with tests (See commit
@@ -1479,8 +1536,8 @@ Thanks to \@TobbeEdgeware!
 * Function `filesystem.makedirs`: Add parent argument
 * Module `logging`: Update logging color scheme + make it overridable
 * Module django.templatetags:
-  * Implement `TEMPLATE_STRING_IF_INVALID` for Django \>= 1.8
-  * Implement `include_is_allowed` for Django \>= 1.10
+    * Implement `TEMPLATE_STRING_IF_INVALID` for Django \>= 1.8
+    * Implement `include_is_allowed` for Django \>= 1.10
 * `Class multimedia.exif.Metadata`: Can also read EXIF metadata from buffer
 * Function `argparse.password`: Add it
 
@@ -1505,13 +1562,13 @@ Thanks to \@TobbeEdgeware!
 * Module `exif`: Fix orientation is not value from Orientation
 * Module `smpte2022`: Various fixes by @AbdulTheProgrammer
 * Enhance function `logging.setup_logging`:
-  * Add optional colorized mode
-  * Always setup log level and return logger
+    * Add optional colorized mode
+    * Always setup log level and return logger
 * Enhance module `multimedia.exif`:
-  * Add optional orientation override
-  * Add rotation property based on orientation
-  * Add rewrite method to fix issues with exif tags
-  * Allow to specify gexiv2 version
+    * Add optional orientation override
+    * Add rotation property based on orientation
+    * Add rewrite method to fix issues with exif tags
+    * Allow to specify gexiv2 version
 * Use iteritems because its still a Python 2 (and 3) library
 
 
@@ -1644,21 +1701,21 @@ Thanks to \@TobbeEdgeware!
 * Add module `django.views.utils`
 * Add module `enum`
 * Add modules in `multimedia.exif`:
-  * `brand`
-  * `camera`
-  * `equipement`
-  * `image`
-  * `lens`
-  * `photo`
-  * `tag`
+    * `brand`
+    * `camera`
+    * `equipement`
+    * `image`
+    * `lens`
+    * `photo`
+    * `tag`
 * Add module `rest_framework.metadata.mixins`
 * Add mixin `django.models.mixins.PublicMetaMixin`
 * Add decorator `decorators.cached_property`
 * Add decorator `decorators.hybridmethod`
 * Add functions in `django.models.utils`:
-  * `get_related_manager`
-  * `get_related_model`
-  * `try_get_field`
+    * `get_related_manager`
+    * `get_related_model`
+    * `try_get_field`
 * Add function `types.get_properties`
 
 ### Fixes and enhancements
@@ -1688,14 +1745,14 @@ Thanks to \@TobbeEdgeware!
 ### Features
 
 * Add many modules:
-  * `atlassian`
-  * `itertools`
-  * `module` (yes!)
-  * `selenium`
-  * `signals`
-  * `states`
-  * `string`
-  * `voluptuous`
+    * `atlassian`
+    * `itertools`
+    * `module` (yes!)
+    * `selenium`
+    * `signals`
+    * `states`
+    * `string`
+    * `voluptuous`
 * Add class `argparse.Range`
 * Add function `argparse.multiple`
 * Add function `collections.{merge_dicts, swap_dict_of_values}`
@@ -1753,12 +1810,12 @@ Thanks to \@TobbeEdgeware!
 * Module `console`: Write to given stream
 * Module `datetime`: Make API more consistent
 * Module `multimedia.ffmpeg`:
-  * Split `FFmpeg` class in `FFmpeg` and `FFprobe`
-  * Add `EncodeState` & `EncodeStatistics` classes
-  * Do some analysis before launching `ffmpeg` subprocess
-  * Fix progress if sub-clipping
-  * Improve handling of `media` argument
-  * Miscellaneous improvements
+    * Split `FFmpeg` class in `FFmpeg` and `FFprobe`
+    * Add `EncodeState` & `EncodeStatistics` classes
+    * Do some analysis before launching `ffmpeg` subprocess
+    * Fix progress if sub-clipping
+    * Improve handling of `media` argument
+    * Miscellaneous improvements
 * Module `subprocess`: Import Popen from psutil if available
 * Refactor function `django.signals.create_site`
 
